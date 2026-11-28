@@ -3,795 +3,574 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bridges: 9 Intercultural Rotations</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          colors: {
-            arena: '#FAF6F0',
-            arenaCard: '#FFFDF9',
-            terracota: '#C85A32',
-            terracotaDark: '#A34321',
-            marino: '#152A42',
-            marinoLight: '#234266',
-            esmeralda: '#2A7B64',
-            esmeraldaLight: '#E6F4EF',
-            calidoBorder: '#E8DDD0',
-          },
-        },
-      },
-    };
-  </script>
+  <title>Bridges: 9 Intercultural Rotations (40 Youth)</title>
   <style>
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
+    :root {
+      --bg: #faf6f0;
+      --surface: #ffffff;
+      --surface-soft: #f3ece2;
+      --ink: #1f2421;
+      --muted: #5c6660;
+      --accent: #1d6f63;
+      --accent-dark: #145249;
+      --accent-soft: #e4f2ef;
+      --warm: #c86d2d;
+      --warm-soft: #fdf0e6;
+      --border: #e2d9cb;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(31, 36, 33, 0.06);
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding-bottom: 48px;
     }
+
+    .app { max-width: 680px; margin: 0 auto; padding: 16px; }
+
+    header.hero {
+      background: linear-gradient(135deg, #1d6f63 0%, #274c5e 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    header.hero h1 { margin: 0 0 6px; font-size: 1.45rem; line-height: 1.25; }
+    header.hero p { margin: 0; font-size: 0.95rem; opacity: 0.92; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+      margin: 0 0 10px;
+    }
+
+    .number-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+    select, button {
+      font-family: inherit;
+      font-size: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+    }
+
+    select {
+      background: var(--surface-soft);
+      color: var(--ink);
+      padding: 11px 14px;
+      font-weight: 600;
+      min-width: 165px;
+    }
+
+    .btn { cursor: pointer; padding: 10px 14px; font-weight: 600; background: var(--surface); color: var(--ink); }
+    .btn:hover { border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+    .btn-warm { background: var(--warm-soft); color: #8f4714; border-color: #f0cfb6; }
+
+    .rotations-bar { display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px; margin-bottom: 14px; }
+    @media (max-width: 520px) { .rotations-bar { grid-template-columns: repeat(5, 1fr); } }
+
+    .rot-btn {
+      padding: 10px 4px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .rot-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+
+    .match-banner {
+      background: var(--accent-soft);
+      border: 1px solid #b9dfd8;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .match-main { font-size: 1.1rem; font-weight: 700; color: var(--accent-dark); }
+    .match-sub { font-size: 0.9rem; color: var(--ink); margin-top: 2px; }
+
+    .badge {
+      background: #ffffff;
+      color: var(--accent-dark);
+      border: 1px solid #b9dfd8;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .prompt-box {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .prompt-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 4px;
+    }
+
+    .prompt-text { font-size: 1.08rem; font-weight: 600; margin: 0; }
+
+    .challenge-box {
+      background: var(--warm-soft);
+      border-left: 4px solid var(--warm);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .challenge-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      color: #8f4714;
+      margin-bottom: 4px;
+    }
+
+    .challenge-text { font-size: 0.98rem; margin: 0; color: #3b2413; }
+
+    .timer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .timer-display { font-variant-numeric: tabular-nums; font-size: 1.5rem; font-weight: 800; color: var(--ink); }
+    .timer-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-row { display: flex; justify-content: space-between; gap: 10px; margin-top: 14px; }
+
+    .pairs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pair-pill {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .pair-pill.highlight { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-dark); }
+
+    ul.guide-list { margin: 8px 0 0; padding-left: 18px; }
+    ul.guide-list li { margin-bottom: 6px; font-size: 0.95rem; }
+    .hidden { display: none; }
   </style>
 </head>
-<body class="bg-arena text-marino min-h-screen antialiased selection:bg-terracota selection:text-white">
-  <div class="w-full max-w-2xl mx-auto px-3 sm:px-5 py-4 sm:py-6 pb-16">
-    <!-- Main header -->
-    <header class="bg-marino text-white rounded-3xl p-5 sm:p-6 shadow-md mb-4">
-      <div class="flex flex-wrap items-start justify-between gap-3">
-        <div class="flex-1 min-w-[240px]">
-          <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider bg-white/15 text-amber-100 px-3 py-1 rounded-full mb-2">
-            30 young people · 4 continents · Always in pairs
-          </span>
-          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
-            Bridges: 9 Intercultural Rotations
-          </h1>
-          <p class="text-sm sm:text-base text-slate-200 mt-1.5 leading-relaxed">
-            Break the ice, listen with curiosity, and build mutual respect one rotation at a time.
-          </p>
-        </div>
-
-        <button
-          id="btnToggleGuide"
-          type="button"
-          aria-expanded="false"
-          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-esmeralda hover:bg-[#226652] active:scale-[0.99] text-white font-semibold text-sm px-4 py-3 rounded-2xl transition shadow-sm cursor-pointer"
-        >
-          <span aria-hidden="true">🧭</span>
-          <span>Facilitator Mode / Quick Guide</span>
-        </button>
-      </div>
+<body>
+  <div class="app">
+    <header class="hero">
+      <h1>Bridges: 9 Intercultural Rotations</h1>
+      <p>Mobile icebreaker for 40 young people across four continents — new pair every rotation, zero repeated pairs.</p>
     </header>
 
-    <!-- Collapsible Facilitator Mode / Quick Guide panel -->
-    <section
-      id="guidePanel"
-      aria-label="Quick guide and ground rules"
-      class="hidden bg-esmeraldaLight border-2 border-esmeralda/30 rounded-3xl p-4 sm:p-5 mb-4 shadow-sm"
-    >
-      <div class="flex items-center justify-between gap-2 mb-3">
-        <h2 class="text-base sm:text-lg font-bold text-marino flex items-center gap-2">
-          <span aria-hidden="true">🤝</span>
-          <span>Quick guide for the group and facilitators</span>
-        </h2>
-        <button
-          id="btnCloseGuide"
-          type="button"
-          class="text-xs font-semibold text-marino bg-white/80 hover:bg-white px-3 py-1.5 rounded-xl border border-esmeralda/20 cursor-pointer"
-        >
-          Hide
-        </button>
+    <section class="card">
+      <div class="card-title">Your Number (1–40)</div>
+      <div class="number-row">
+        <select id="playerSelect" aria-label="Select your participant number from 1 to 40">
+          <option value="1">Number #1</option>
+          <option value="2">Number #2</option>
+          <option value="3">Number #3</option>
+          <option value="4">Number #4</option>
+          <option value="5">Number #5</option>
+          <option value="6">Number #6</option>
+          <option value="7">Number #7</option>
+          <option value="8">Number #8</option>
+          <option value="9">Number #9</option>
+          <option value="10">Number #10</option>
+          <option value="11">Number #11</option>
+          <option value="12">Number #12</option>
+          <option value="13">Number #13</option>
+          <option value="14">Number #14</option>
+          <option value="15">Number #15</option>
+          <option value="16">Number #16</option>
+          <option value="17">Number #17</option>
+          <option value="18">Number #18</option>
+          <option value="19">Number #19</option>
+          <option value="20">Number #20</option>
+          <option value="21">Number #21</option>
+          <option value="22">Number #22</option>
+          <option value="23">Number #23</option>
+          <option value="24">Number #24</option>
+          <option value="25">Number #25</option>
+          <option value="26">Number #26</option>
+          <option value="27">Number #27</option>
+          <option value="28">Number #28</option>
+          <option value="29">Number #29</option>
+          <option value="30">Number #30</option>
+          <option value="31">Number #31</option>
+          <option value="32">Number #32</option>
+          <option value="33">Number #33</option>
+          <option value="34">Number #34</option>
+          <option value="35">Number #35</option>
+          <option value="36">Number #36</option>
+          <option value="37">Number #37</option>
+          <option value="38">Number #38</option>
+          <option value="39">Number #39</option>
+          <option value="40">Number #40</option>
+        </select>
+        <button class="btn btn-warm" id="togglePairsBtn" type="button">Show All 20 Pairs</button>
+        <button class="btn" id="toggleGuideBtn" type="button">Facilitator Notes</button>
+      </div>
+    </section>
+
+    <nav class="rotations-bar" id="rotationsBar" aria-label="Rotations 1 to 9"></nav>
+
+    <main class="card">
+      <div class="match-banner">
+        <div>
+          <div class="match-main" id="partnerHeadline">Choose your number to see your partner</div>
+          <div class="match-sub" id="partnerSubtext">Find your partner's number in the room and spend 3 minutes together.</div>
+        </div>
+        <div class="badge" id="rotationBadge">Rotation 1 of 9</div>
       </div>
 
-      <ul class="space-y-2.5 text-sm text-marino leading-relaxed">
-        <li class="bg-white/85 rounded-2xl p-3 border border-esmeralda/15">
-          <strong class="text-esmeralda">1. Curiosity without judgement:</strong> Ask open questions and listen to understand before responding. Different customs are not right or wrong—they are different ways of living.
-        </li>
-        <li class="bg-white/85 rounded-2xl p-3 border border-esmeralda/15">
-          <strong class="text-esmeralda">2. Respectful pass or rephrase:</strong> If a prompt touches something sensitive, you may pass or rephrase it respectfully without any pressure.
-        </li>
-        <li class="bg-white/85 rounded-2xl p-3 border border-esmeralda/15">
-          <strong class="text-esmeralda">3. Keep numbers visible:</strong> Each young person keeps their number from 1 to 30 throughout the session (on a sticker, wristband, or screen) and finds their assigned partner when each rotation begins.
-        </li>
-        <li class="bg-white/85 rounded-2xl p-3 border border-esmeralda/15">
-          <strong class="text-esmeralda">4. 15 clean pairs every rotation:</strong> With 30 people, each rotation forms 15 pairs with no wildcard needed, and you meet a new partner in every round.
-        </li>
-        <li class="bg-white/85 rounded-2xl p-3 border border-esmeralda/15">
-          <strong class="text-esmeralda">5. Smooth, respectful transitions:</strong> Use the timer (45 s to find your number and 3 min to talk and complete the challenge). If strong tension arises, let a facilitator know calmly.
-        </li>
+      <div class="prompt-box">
+        <div class="prompt-label">Question</div>
+        <p class="prompt-text" id="questionText"></p>
+      </div>
+
+      <div class="challenge-box">
+        <div class="challenge-label">Pair Challenge</div>
+        <p class="challenge-text" id="challengeText"></p>
+      </div>
+
+      <div class="timer-row">
+        <div>
+          <div class="card-title" style="margin-bottom: 2px;">Round Timer</div>
+          <div class="timer-display" id="timerDisplay">03:00</div>
+        </div>
+        <div class="timer-controls">
+          <button class="btn" type="button" id="presetFindBtn">45s Find</button>
+          <button class="btn" type="button" id="presetTalkBtn">3:00 Talk</button>
+          <button class="btn btn-primary" type="button" id="startPauseBtn">Start</button>
+          <button class="btn" type="button" id="resetTimerBtn">Reset</button>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn" type="button" id="prevRotBtn">← Previous</button>
+        <button class="btn btn-primary" type="button" id="nextRotBtn">Next Rotation →</button>
+      </div>
+    </main>
+
+    <section class="card hidden" id="pairsCard">
+      <div class="card-title" id="pairsCardTitle">All 20 Pairs — Rotation 1</div>
+      <div class="pairs-grid" id="pairsGrid"></div>
+    </section>
+
+    <section class="card hidden" id="guideCard">
+      <div class="card-title">Facilitator Notes (40 Participants)</div>
+      <ul class="guide-list">
+        <li><strong>Even pairing:</strong> With 40 young people (1–40), every rotation forms 20 pairs with no wildcard, and no two people are paired together more than once across all 9 rotations.</li>
+        <li><strong>Mix continents at check-in:</strong> Hand out numbers 1–40 in a mixed order rather than grouping participants from the same country or background together.</li>
+        <li><strong>Pacing:</strong> Give 45 seconds to find each new partner, then 3 minutes for the question and pair challenge.</li>
+        <li><strong>Psychological safety:</strong> Encourage curiosity over assumption, allow gentle rephrasing if a topic feels sensitive, and invite everyone to listen first.</li>
       </ul>
     </section>
-
-    <!-- Quick setup: Personal number (1-30) and Rotation selector (1-9) -->
-    <section
-      aria-label="Number and rotation selection"
-      class="bg-arenaCard border border-calidoBorder rounded-3xl p-4 sm:p-5 mb-4 shadow-sm space-y-5"
-    >
-      <!-- Personal number selector (1-30) -->
-      <div>
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-          <label for="playerNumberSelect" class="text-sm sm:text-base font-bold text-marino flex items-center gap-2">
-            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-terracota text-white text-xs font-bold">1</span>
-            <span>My assigned number (1 to 30)</span>
-          </label>
-          <span class="text-xs font-medium text-esmeralda bg-esmeraldaLight px-2.5 py-1 rounded-full">
-            Saved on this device
-          </span>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-          <div class="sm:col-span-7">
-            <select
-              id="playerNumberSelect"
-              class="w-full bg-arena border-2 border-calidoBorder focus:border-terracota focus:outline-none rounded-2xl px-4 py-3 text-base font-bold text-marino cursor-pointer"
-            ></select>
-          </div>
-
-          <div class="sm:col-span-5 flex items-center gap-2">
-            <input
-              id="playerNumberInput"
-              type="number"
-              min="1"
-              max="30"
-              inputmode="numeric"
-              aria-label="Enter my number from 1 to 30"
-              placeholder="e.g. 14"
-              class="w-full bg-arena border-2 border-calidoBorder focus:border-terracota focus:outline-none rounded-2xl px-4 py-3 text-base font-bold text-marino text-center"
-            />
-          </div>
-        </div>
-
-        <div class="mt-2.5 flex items-center justify-between gap-2">
-          <button
-            id="btnToggleNumberGrid"
-            type="button"
-            class="text-xs sm:text-sm font-semibold text-terracota hover:text-terracotaDark underline underline-offset-4 cursor-pointer py-1"
-          >
-            Show quick buttons from 1 to 30
-          </button>
-          <span class="text-xs text-slate-600">Tap your number to set it</span>
-        </div>
-
-        <div
-          id="numberGridContainer"
-          class="hidden mt-3 pt-3 border-t border-calidoBorder grid grid-cols-6 gap-1.5 sm:gap-2"
-        ></div>
-      </div>
-
-      <!-- 9 Rotations selector -->
-      <div class="pt-3 border-t border-calidoBorder">
-        <div class="flex items-center justify-between gap-2 mb-2.5">
-          <span class="text-sm sm:text-base font-bold text-marino flex items-center gap-2">
-            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-marino text-white text-xs font-bold">2</span>
-            <span>Current rotation (1 to 9)</span>
-          </span>
-          <span id="rotationProgressText" class="text-xs font-semibold text-slate-600">
-            Rotation 1 of 9
-          </span>
-        </div>
-
-        <div
-          id="rotationButtons"
-          role="tablist"
-          aria-label="Select rotation from 1 to 9"
-          class="grid grid-cols-3 sm:grid-cols-9 gap-2"
-        ></div>
-
-        <div class="flex items-center justify-between gap-2 mt-3">
-          <button
-            id="btnPrevRotation"
-            type="button"
-            class="flex-1 inline-flex items-center justify-center gap-1.5 bg-arena hover:bg-amber-100/70 active:scale-[0.99] border border-calidoBorder text-marino font-semibold text-sm py-2.5 px-3 rounded-2xl transition cursor-pointer disabled:opacity-40 disabled:pointer-events-none"
-          >
-            <span aria-hidden="true">←</span>
-            <span>Previous</span>
-          </button>
-          <button
-            id="btnNextRotation"
-            type="button"
-            class="flex-1 inline-flex items-center justify-center gap-1.5 bg-marino hover:bg-marinoLight active:scale-[0.99] text-white font-semibold text-sm py-2.5 px-3 rounded-2xl transition cursor-pointer disabled:opacity-40 disabled:pointer-events-none"
-          >
-            <span>Next rotation</span>
-            <span aria-hidden="true">→</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Main Pair card for this rotation -->
-    <section
-      id="matchCard"
-      aria-label="Your pair in this rotation"
-      class="bg-arenaCard border-2 border-terracota/35 rounded-3xl p-4 sm:p-6 mb-4 shadow-sm"
-    >
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span id="roundBadge" class="text-xs font-bold uppercase tracking-wider bg-terracota/12 text-terracota px-3 py-1 rounded-full">
-          Rotation 1 · Home
-        </span>
-        <span id="yourNumberPill" class="text-xs font-bold bg-marino text-white px-3 py-1 rounded-full">
-          You are #1
-        </span>
-      </div>
-
-      <div id="matchDisplay" class="my-3"></div>
-
-      <div class="pt-3 border-t border-calidoBorder">
-        <button
-          id="btnToggleAllPairs"
-          type="button"
-          aria-expanded="false"
-          class="w-full flex items-center justify-between gap-2 bg-arena hover:bg-amber-100/60 border border-calidoBorder rounded-2xl px-4 py-3 text-sm font-bold text-marino transition cursor-pointer"
-        >
-          <span class="flex items-center gap-2">
-            <span aria-hidden="true">📋</span>
-            <span id="togglePairsLabel">Show full list of 15 pairs for this rotation</span>
-          </span>
-          <span id="togglePairsArrow" aria-hidden="true" class="text-terracota font-extrabold">▼</span>
-        </button>
-
-        <div id="allPairsPanel" class="hidden mt-3 space-y-3">
-          <div id="allPairsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Question and Pair Challenge cards -->
-    <section
-      aria-label="Question and pair challenge"
-      class="space-y-4 mb-4"
-    >
-      <article class="bg-arenaCard border border-calidoBorder rounded-3xl p-4 sm:p-6 shadow-sm">
-        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-terracota mb-2">
-          <span aria-hidden="true">💬</span>
-          <span>Question to talk about</span>
-        </div>
-        <h2 id="rotationTitle" class="text-lg sm:text-xl font-extrabold text-marino mb-2"></h2>
-        <p id="rotationQuestion" class="text-base sm:text-lg text-marino leading-relaxed font-medium bg-arena rounded-2xl p-4 border border-calidoBorder/80"></p>
-      </article>
-
-      <article class="bg-esmeraldaLight/65 border-2 border-esmeralda/30 rounded-3xl p-4 sm:p-6 shadow-sm">
-        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-esmeralda mb-2">
-          <span aria-hidden="true">✨</span>
-          <span>Cooperative pair challenge</span>
-        </div>
-        <p id="rotationChallenge" class="text-sm sm:text-base text-marino leading-relaxed font-medium"></p>
-      </article>
-    </section>
-
-    <!-- Practical timer for finding partner and talking -->
-    <section
-      aria-label="Rotation timer"
-      class="bg-marino text-white rounded-3xl p-4 sm:p-6 shadow-md"
-    >
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-amber-200 block">
-            Suggested rotation pace
-          </span>
-          <h2 class="text-lg font-extrabold">Practical timer</h2>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <button
-            id="btnPresetSearch"
-            type="button"
-            class="text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl bg-terracota text-white shadow-sm transition cursor-pointer"
-          >
-            45 s Find partner
-          </button>
-          <button
-            id="btnPresetTalk"
-            type="button"
-            class="text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white transition cursor-pointer"
-          >
-            3 min Talk &amp; challenge
-          </button>
-        </div>
-      </div>
-
-      <div class="bg-white/10 rounded-2xl p-4 mb-4 text-center">
-        <p id="timerModeLabel" class="text-xs sm:text-sm font-semibold text-amber-100 mb-1">
-          Phase 1: Find your number and greet respectfully
-        </p>
-        <div
-          id="timerDisplay"
-          aria-live="polite"
-          class="text-4xl sm:text-5xl font-extrabold tracking-tight tabular-nums"
-        >
-          00:45
-        </div>
-        <p id="timerStatusNote" class="text-xs text-slate-200 mt-1.5 min-h-[1rem]">
-          Ready to start
-        </p>
-      </div>
-
-      <div class="grid grid-cols-3 gap-2.5">
-        <button
-          id="btnTimerStart"
-          type="button"
-          class="bg-esmeralda hover:bg-[#226652] active:scale-[0.99] text-white font-bold text-sm py-3 px-3 rounded-2xl transition cursor-pointer"
-        >
-          ▶ Start
-        </button>
-        <button
-          id="btnTimerPause"
-          type="button"
-          class="bg-amber-500 hover:bg-amber-600 active:scale-[0.99] text-marino font-bold text-sm py-3 px-3 rounded-2xl transition cursor-pointer"
-        >
-          ⏸ Pause
-        </button>
-        <button
-          id="btnTimerReset"
-          type="button"
-          class="bg-white/15 hover:bg-white/25 active:scale-[0.99] text-white font-bold text-sm py-3 px-3 rounded-2xl transition cursor-pointer"
-        >
-          ↺ Reset
-        </button>
-      </div>
-    </section>
-
-    <footer class="mt-6 text-center text-xs text-slate-600 px-2">
-      Bridges: 9 Intercultural Rotations · Designed for respectful connection across 30 young people.
-    </footer>
   </div>
 
   <script>
     const ROTATIONS = [
       {
-        round: 1,
-        shortName: 'Home',
-        title: 'Rotation 1 · Missing Home',
+        num: 1,
         question: "When you are away from home or your usual routine, what do you miss most—a food, a sound, a place, or someone—and why?",
-        challenge: "Each person listens without interrupting and then asks one genuine curiosity question (for example: \"What does that place look or feel like?\")."
+        challenge: "Each person listens without interrupting and then asks one genuine curiosity question (for example: "What does that place look or feel like?")."
       },
       {
-        round: 2,
-        shortName: 'Gifts',
-        title: 'Rotation 2 · A Meaningful Gift or Gesture',
+        num: 2,
         question: "What is the best gift or special gesture you have ever received at Christmas or during an important family celebration, beyond its material value, and what did it mean to you?",
         challenge: "Identify one shared feeling behind both stories (for example: gratitude, surprise, companionship, or closeness)."
       },
       {
-        round: 3,
-        shortName: 'Morning',
-        title: 'Rotation 3 · A Calm Morning',
+        num: 3,
         question: "What does a calm moment in your morning look like at home or with your people?",
         challenge: "Compare one small detail and pick one that both of you would like to try or experience someday."
       },
       {
-        round: 4,
-        shortName: 'Cues',
-        title: 'Rotation 4 · Gestures, Words, and Habits',
+        num: 4,
         question: "What gesture, word, or habit is completely normal where you're from, but might seem unusual or be misunderstood somewhere else?",
         challenge: "Explain the real context behind the gesture or habit to avoid quick assumptions."
       },
       {
-        round: 5,
-        shortName: 'Culture',
-        title: 'Rotation 5 · Songs, Sayings, and Expressions',
+        num: 5,
         question: "What song, saying, or expression represents something about your culture or the way you see life?",
         challenge: "If you feel comfortable, share a short phrase or rhythm and explain what it conveys."
       },
       {
-        round: 6,
-        shortName: 'Respect',
-        title: 'Rotation 6 · What Respect Looks Like',
+        num: 6,
         question: "In your family or community, what concrete attitude makes someone feel truly respected?",
         challenge: "Agree on one simple rule you would like to practice together for the rest of the gathering."
       },
       {
-        round: 7,
-        shortName: 'Curious',
-        title: 'Rotation 7 · Something Curious About You',
-        question: "Share something curious about yourself that people probably don't know (for example: \"I speak 4 languages\").",
+        num: 7,
+        question: "Share something curious about yourself that people probably don't know (for example: "I speak 4 languages").",
         challenge: "Each person sums up in one sentence what they appreciated about listening to the other person in this round."
       },
       {
-        round: 8,
-        shortName: 'Friend',
-        title: 'Rotation 8 · Your Best Friend',
+        num: 8,
         question: "Tell how you met your best friend and what their name is.",
         challenge: "Propose one concrete, realistic action in 90 seconds."
       },
       {
-        round: 9,
-        shortName: 'Bridge',
-        title: 'Rotation 9 · Something Learned Today',
+        num: 9,
         question: "Share something interesting you learned today from someone in the group.",
         challenge: "Close with a greeting or wrap-up gesture agreed upon by both of you (a handshake, a high five, or a direct thank-you)."
       }
     ];
 
-    /**
-     * Deterministically builds 9 rotations for 30 participants (1..30) using the
-     * circle pairing method: 15 distinct pairs per rotation, 0 wildcards, and
-     * zero repeated pairings across all 9 rotations.
-     */
-    function generateRotationSchedule() {
-      const totalPlayers = 30;
-      const half = totalPlayers / 2;
-      const schedule = [];
-      const rotatingPool = Array.from({ length: totalPlayers - 1 }, (_, idx) => idx + 1);
+    const PAIRS_BY_ROTATION = [[[1, 40], [2, 39], [3, 38], [4, 37], [5, 36], [6, 35], [7, 34], [8, 33], [9, 32], [10, 31], [11, 30], [12, 29], [13, 28], [14, 27], [15, 26], [16, 25], [17, 24], [18, 23], [19, 22], [20, 21]], [[1, 36], [37, 35], [38, 34], [39, 33], [40, 32], [2, 31], [3, 30], [4, 29], [5, 28], [6, 27], [7, 26], [8, 25], [9, 24], [10, 23], [11, 22], [12, 21], [13, 20], [14, 19], [15, 18], [16, 17]], [[1, 32], [33, 31], [34, 30], [35, 29], [36, 28], [37, 27], [38, 26], [39, 25], [40, 24], [2, 23], [3, 22], [4, 21], [5, 20], [6, 19], [7, 18], [8, 17], [9, 16], [10, 15], [11, 14], [12, 13]], [[1, 28], [29, 27], [30, 26], [31, 25], [32, 24], [33, 23], [34, 22], [35, 21], [36, 20], [37, 19], [38, 18], [39, 17], [40, 16], [2, 15], [3, 14], [4, 13], [5, 12], [6, 11], [7, 10], [8, 9]], [[1, 24], [25, 23], [26, 22], [27, 21], [28, 20], [29, 19], [30, 18], [31, 17], [32, 16], [33, 15], [34, 14], [35, 13], [36, 12], [37, 11], [38, 10], [39, 9], [40, 8], [2, 7], [3, 6], [4, 5]], [[1, 20], [21, 19], [22, 18], [23, 17], [24, 16], [25, 15], [26, 14], [27, 13], [28, 12], [29, 11], [30, 10], [31, 9], [32, 8], [33, 7], [34, 6], [35, 5], [36, 4], [37, 3], [38, 2], [39, 40]], [[1, 16], [17, 15], [18, 14], [19, 13], [20, 12], [21, 11], [22, 10], [23, 9], [24, 8], [25, 7], [26, 6], [27, 5], [28, 4], [29, 3], [30, 2], [31, 40], [32, 39], [33, 38], [34, 37], [35, 36]], [[1, 12], [13, 11], [14, 10], [15, 9], [16, 8], [17, 7], [18, 6], [19, 5], [20, 4], [21, 3], [22, 2], [23, 40], [24, 39], [25, 38], [26, 37], [27, 36], [28, 35], [29, 34], [30, 33], [31, 32]], [[1, 8], [9, 7], [10, 6], [11, 5], [12, 4], [13, 3], [14, 2], [15, 40], [16, 39], [17, 38], [18, 37], [19, 36], [20, 35], [21, 34], [22, 33], [23, 32], [24, 31], [25, 30], [26, 29], [27, 28]]];
 
-      for (let r = 0; r < 9; r++) {
-        const line = [totalPlayers, ...rotatingPool];
-        const pairs = [];
-        const lookup = {};
+    const STORAGE_PLAYER_KEY = "bridges_40_player_num";
+    const STORAGE_ROT_KEY = "bridges_40_rotation_idx";
 
-        for (let i = 0; i < half; i++) {
-          const a = line[i];
-          const b = line[totalPlayers - 1 - i];
-          pairs.push([a, b]);
-          lookup[a] = b;
-          lookup[b] = a;
-        }
+    let currentPlayer = 1;
+    let currentRotation = 0;
 
-        schedule.push({
-          round: r + 1,
-          pairs,
-          lookup
-        });
-
-        const last = rotatingPool.pop();
-        rotatingPool.unshift(last);
-      }
-
-      return schedule;
+    try {
+      const savedPlayer = Number(localStorage.getItem(STORAGE_PLAYER_KEY));
+      if (savedPlayer >= 1 && savedPlayer <= 40) currentPlayer = savedPlayer;
+      const savedRot = Number(localStorage.getItem(STORAGE_ROT_KEY));
+      if (savedRot >= 0 && savedRot <= 8) currentRotation = savedRot;
+    } catch (e) {
+      // Ignore storage restrictions in restricted/sandboxed frames
     }
 
-    const SCHEDULE = generateRotationSchedule();
-
-    const STORAGE_KEY_PLAYER = 'puentes_30_player_number_v1';
-    const STORAGE_KEY_ROUND = 'puentes_30_current_round_v1';
-
-    let currentPlayer = loadSavedPlayerNumber();
-    let currentRound = loadSavedRoundNumber();
-
-    const PRESETS = {
-      search: {
-        seconds: 45,
-        label: 'Phase 1: Find your number and greet respectfully',
-        buttonId: 'btnPresetSearch'
-      },
-      talk: {
-        seconds: 180,
-        label: 'Phase 2: Pair Chat & Challenge',
-        buttonId: 'btnPresetTalk'
-      }
-    };
-
-    let activePresetKey = 'search';
-    let remainingSeconds = PRESETS.search.seconds;
+    let remainingSeconds = 180;
     let timerInterval = null;
 
-    function loadSavedPlayerNumber() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY_PLAYER);
-        const parsed = parseInt(raw, 10);
-        if (parsed >= 1 && parsed <= 30) return parsed;
-      } catch (err) {
-        // Ignore storage errors
-      }
-      return 1;
-    }
-
-    function loadSavedRoundNumber() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY_ROUND);
-        const parsed = parseInt(raw, 10);
-        if (parsed >= 1 && parsed <= 9) return parsed;
-      } catch (err) {
-        // Ignore storage errors
-      }
-      return 1;
-    }
+    const playerSelect = document.getElementById("playerSelect");
+    const rotationsBar = document.getElementById("rotationsBar");
+    const partnerHeadline = document.getElementById("partnerHeadline");
+    const partnerSubtext = document.getElementById("partnerSubtext");
+    const rotationBadge = document.getElementById("rotationBadge");
+    const questionText = document.getElementById("questionText");
+    const challengeText = document.getElementById("challengeText");
+    const timerDisplay = document.getElementById("timerDisplay");
+    const startPauseBtn = document.getElementById("startPauseBtn");
+    const pairsCard = document.getElementById("pairsCard");
+    const pairsCardTitle = document.getElementById("pairsCardTitle");
+    const pairsGrid = document.getElementById("pairsGrid");
+    const guideCard = document.getElementById("guideCard");
 
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY_PLAYER, String(currentPlayer));
-        localStorage.setItem(STORAGE_KEY_ROUND, String(currentRound));
-      } catch (err) {
+        localStorage.setItem(STORAGE_PLAYER_KEY, String(currentPlayer));
+        localStorage.setItem(STORAGE_ROT_KEY, String(currentRotation));
+      } catch (e) {
         // Ignore storage errors
       }
     }
 
-    function initControls() {
-      const selectEl = document.getElementById('playerNumberSelect');
-      const gridEl = document.getElementById('numberGridContainer');
+    function initPlayerSelect() {
+      playerSelect.value = String(currentPlayer);
+      const syncPlayer = () => {
+        const val = Number(playerSelect.value);
+        if (val >= 1 && val <= 40) {
+          currentPlayer = val;
+          saveState();
+          render();
+        }
+      };
+      playerSelect.addEventListener("change", syncPlayer);
+      playerSelect.addEventListener("input", syncPlayer);
+    }
 
-      selectEl.innerHTML = '';
-      gridEl.innerHTML = '';
-
-      for (let n = 1; n <= 30; n++) {
-        const opt = document.createElement('option');
-        opt.value = String(n);
-        opt.textContent = `Number #${n}`;
-        selectEl.appendChild(opt);
-
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.dataset.num = String(n);
-        btn.textContent = String(n);
-        btn.className = 'num-grid-btn py-2.5 rounded-xl text-sm font-bold border border-calidoBorder bg-arena text-marino hover:bg-terracota/15 transition cursor-pointer';
-        btn.addEventListener('click', () => {
-          setPlayerNumber(n);
+    function initRotationsBar() {
+      rotationsBar.innerHTML = "";
+      ROTATIONS.forEach((rot, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "rot-btn" + (idx === currentRotation ? " active" : "");
+        btn.textContent = "R" + rot.num;
+        btn.setAttribute("aria-label", "Rotation " + rot.num);
+        btn.addEventListener("click", () => {
+          currentRotation = idx;
+          saveState();
+          render();
         });
-        gridEl.appendChild(btn);
+        rotationsBar.appendChild(btn);
+      });
+    }
+
+    function findPartner(rotationIdx, playerNum) {
+      const roundPairs = PAIRS_BY_ROTATION[rotationIdx];
+      for (const [a, b] of roundPairs) {
+        if (a === playerNum) return b;
+        if (b === playerNum) return a;
       }
-
-      const rotContainer = document.getElementById('rotationButtons');
-      rotContainer.innerHTML = '';
-
-      ROTATIONS.forEach((item) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.role = 'tab';
-        btn.dataset.round = String(item.round);
-        btn.className = 'rot-btn flex flex-col items-center justify-center py-2.5 px-2 rounded-2xl border transition cursor-pointer';
-        btn.innerHTML = `<span class="text-sm font-extrabold">R${item.round}</span><span class="text-[11px] font-medium truncate max-w-full">${item.shortName}</span>`;
-        btn.addEventListener('click', () => {
-          setRound(item.round);
-        });
-        rotContainer.appendChild(btn);
-      });
+      return null;
     }
 
-    function setPlayerNumber(num) {
-      const parsed = parseInt(num, 10);
-      if (Number.isNaN(parsed) || parsed < 1 || parsed > 30) return;
-      currentPlayer = parsed;
-      saveState();
-      renderAll();
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
     }
 
-    function setRound(roundNum) {
-      const parsed = parseInt(roundNum, 10);
-      if (Number.isNaN(parsed) || parsed < 1 || parsed > 9) return;
-      currentRound = parsed;
-      saveState();
-      renderAll();
+    function updateTimerDisplay() {
+      timerDisplay.textContent = formatTime(remainingSeconds);
     }
 
-    function renderAll() {
-      const selectEl = document.getElementById('playerNumberSelect');
-      const inputEl = document.getElementById('playerNumberInput');
-      selectEl.value = String(currentPlayer);
-      inputEl.value = String(currentPlayer);
-
-      document.querySelectorAll('.num-grid-btn').forEach((btn) => {
-        const isActive = parseInt(btn.dataset.num, 10) === currentPlayer;
-        btn.className = isActive
-          ? 'num-grid-btn py-2.5 rounded-xl text-sm font-extrabold border-2 border-terracota bg-terracota text-white shadow-sm transition cursor-pointer'
-          : 'num-grid-btn py-2.5 rounded-xl text-sm font-bold border border-calidoBorder bg-arena text-marino hover:bg-terracota/15 transition cursor-pointer';
-      });
-
-      document.querySelectorAll('.rot-btn').forEach((btn) => {
-        const r = parseInt(btn.dataset.round, 10);
-        const isActive = r === currentRound;
-        btn.setAttribute('aria-selected', String(isActive));
-        btn.className = isActive
-          ? 'rot-btn flex flex-col items-center justify-center py-2.5 px-2 rounded-2xl border-2 border-marino bg-marino text-white shadow-sm transition cursor-pointer'
-          : 'rot-btn flex flex-col items-center justify-center py-2.5 px-2 rounded-2xl border border-calidoBorder bg-arena text-marino hover:bg-amber-100/70 transition cursor-pointer';
-      });
-
-      document.getElementById('rotationProgressText').textContent = `Rotation ${currentRound} of 9`;
-      document.getElementById('btnPrevRotation').disabled = currentRound <= 1;
-      document.getElementById('btnNextRotation').disabled = currentRound >= 9;
-
-      const rotData = ROTATIONS[currentRound - 1];
-      const schedData = SCHEDULE[currentRound - 1];
-
-      document.getElementById('roundBadge').textContent = `Rotation ${currentRound} · ${rotData.shortName}`;
-      document.getElementById('yourNumberPill').textContent = `You are #${currentPlayer}`;
-
-      const matchDisplay = document.getElementById('matchDisplay');
-      const partnerNumber = schedData.lookup[currentPlayer];
-
-      matchDisplay.innerHTML = `
-        <div class="bg-arena border border-calidoBorder rounded-2xl p-4 sm:p-5">
-          <p class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">
-            Your assigned partner for this rotation
-          </p>
-          <div class="flex flex-wrap items-center gap-3">
-            <span class="inline-flex items-center justify-center bg-terracota text-white text-2xl sm:text-3xl font-extrabold px-4 py-2 rounded-2xl shadow-sm">
-              Find #${partnerNumber}
-            </span>
-            <p class="text-sm sm:text-base text-marino font-medium flex-1 min-w-[180px]">
-              Find the person with <strong>number ${partnerNumber}</strong>, greet them respectfully, and get ready for the question and challenge.
-            </p>
-          </div>
-        </div>
-      `;
-
-      document.getElementById('rotationTitle').textContent = rotData.title;
-      document.getElementById('rotationQuestion').textContent = `"${rotData.question}"`;
-      document.getElementById('rotationChallenge').textContent = rotData.challenge;
-
-      renderAllPairsList(schedData);
-    }
-
-    function renderAllPairsList(schedData) {
-      const grid = document.getElementById('allPairsGrid');
-      grid.innerHTML = '';
-
-      schedData.pairs.forEach(([a, b], idx) => {
-        const involvesMe = a === currentPlayer || b === currentPlayer;
-        const card = document.createElement('div');
-        card.className = involvesMe
-          ? 'flex items-center justify-between px-3.5 py-2.5 rounded-xl border-2 border-terracota bg-terracota/10 text-marino font-extrabold text-sm'
-          : 'flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-calidoBorder bg-arena text-marino font-semibold text-sm';
-        card.innerHTML = `
-          <span class="text-xs text-slate-500 font-bold">Pair ${idx + 1}</span>
-          <span>#${a} <span class="text-terracota mx-1">↔</span> #${b}</span>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function formatTime(totalSec) {
-      const safeSec = Math.max(0, totalSec);
-      const mins = Math.floor(safeSec / 60);
-      const secs = safeSec % 60;
-      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-    }
-
-    function updateTimerUI(statusText = null) {
-      document.getElementById('timerDisplay').textContent = formatTime(remainingSeconds);
-      document.getElementById('timerModeLabel').textContent = PRESETS[activePresetKey].label;
-      if (statusText !== null) {
-        document.getElementById('timerStatusNote').textContent = statusText;
-      }
-
-      const searchBtn = document.getElementById('btnPresetSearch');
-      const talkBtn = document.getElementById('btnPresetTalk');
-
-      if (activePresetKey === 'search') {
-        searchBtn.className = 'text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl bg-terracota text-white shadow-sm transition cursor-pointer';
-        talkBtn.className = 'text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white transition cursor-pointer';
-      } else {
-        talkBtn.className = 'text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl bg-esmeralda text-white shadow-sm transition cursor-pointer';
-        searchBtn.className = 'text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white transition cursor-pointer';
-      }
-    }
-
-    function stopTimerInterval() {
-      if (timerInterval !== null) {
+    function stopTimer() {
+      if (timerInterval) {
         clearInterval(timerInterval);
         timerInterval = null;
       }
-    }
-
-    function selectPreset(key) {
-      if (!PRESETS[key]) return;
-      stopTimerInterval();
-      activePresetKey = key;
-      remainingSeconds = PRESETS[key].seconds;
-      updateTimerUI('Ready to start');
+      startPauseBtn.textContent = "Start";
     }
 
     function startTimer() {
-      if (timerInterval !== null) return;
-      if (remainingSeconds <= 0) {
-        remainingSeconds = PRESETS[activePresetKey].seconds;
-      }
-      updateTimerUI('Running...');
+      if (timerInterval) return;
+      if (remainingSeconds <= 0) remainingSeconds = 180;
+      startPauseBtn.textContent = "Pause";
       timerInterval = setInterval(() => {
-        remainingSeconds -= 1;
-        if (remainingSeconds <= 0) {
-          remainingSeconds = 0;
-          stopTimerInterval();
-          updateTimerUI('Time is up! Wrap up respectfully or move to the next phase.');
-          return;
+        if (remainingSeconds > 0) {
+          remainingSeconds -= 1;
+          updateTimerDisplay();
+        } else {
+          stopTimer();
         }
-        updateTimerUI('Running...');
       }, 1000);
     }
 
-    function pauseTimer() {
-      if (timerInterval === null) return;
-      stopTimerInterval();
-      updateTimerUI('Paused');
+    function renderPairsGrid() {
+      const roundPairs = PAIRS_BY_ROTATION[currentRotation];
+      pairsCardTitle.textContent = "All 20 Pairs — Rotation " + (currentRotation + 1);
+      pairsGrid.innerHTML = "";
+      roundPairs.forEach(([a, b]) => {
+        const div = document.createElement("div");
+        const isMine = a === currentPlayer || b === currentPlayer;
+        div.className = "pair-pill" + (isMine ? " highlight" : "");
+        div.textContent = "#" + a + " – #" + b;
+        pairsGrid.appendChild(div);
+      });
     }
 
-    function resetTimer() {
-      stopTimerInterval();
-      remainingSeconds = PRESETS[activePresetKey].seconds;
-      updateTimerUI('Reset');
+    function render() {
+      const rot = ROTATIONS[currentRotation];
+      const partner = findPartner(currentRotation, currentPlayer);
+      playerSelect.value = String(currentPlayer);
+
+      document.querySelectorAll(".rot-btn").forEach((btn, idx) => {
+        btn.classList.toggle("active", idx === currentRotation);
+      });
+
+      rotationBadge.textContent = "Rotation " + rot.num + " of 9";
+      partnerHeadline.textContent = "You are #" + currentPlayer + " → Your partner is #" + partner;
+      partnerSubtext.textContent = "Look for participant #" + partner + " in the room and complete Rotation " + rot.num + " together.";
+      questionText.textContent = rot.question;
+      challengeText.textContent = rot.challenge;
+
+      document.getElementById("prevRotBtn").disabled = currentRotation === 0;
+      document.getElementById("nextRotBtn").disabled = currentRotation === ROTATIONS.length - 1;
+
+      renderPairsGrid();
     }
 
-    function bindEvents() {
-      const selectEl = document.getElementById('playerNumberSelect');
-      const inputEl = document.getElementById('playerNumberInput');
-
-      selectEl.addEventListener('change', (e) => {
-        setPlayerNumber(e.target.value);
-      });
-
-      inputEl.addEventListener('change', (e) => {
-        const val = parseInt(e.target.value, 10);
-        if (val >= 1 && val <= 30) {
-          setPlayerNumber(val);
-        } else {
-          inputEl.value = String(currentPlayer);
-        }
-      });
-
-      inputEl.addEventListener('input', (e) => {
-        const val = parseInt(e.target.value, 10);
-        if (val >= 1 && val <= 30) {
-          setPlayerNumber(val);
-        }
-      });
-
-      const btnGrid = document.getElementById('btnToggleNumberGrid');
-      const gridPanel = document.getElementById('numberGridContainer');
-      btnGrid.addEventListener('click', () => {
-        const isHidden = gridPanel.classList.contains('hidden');
-        gridPanel.classList.toggle('hidden');
-        btnGrid.textContent = isHidden
-          ? 'Hide quick buttons from 1 to 30'
-          : 'Show quick buttons from 1 to 30';
-      });
-
-      document.getElementById('btnPrevRotation').addEventListener('click', () => {
-        if (currentRound > 1) setRound(currentRound - 1);
-      });
-
-      document.getElementById('btnNextRotation').addEventListener('click', () => {
-        if (currentRound < 9) setRound(currentRound + 1);
-      });
-
-      const btnPairs = document.getElementById('btnToggleAllPairs');
-      const pairsPanel = document.getElementById('allPairsPanel');
-      const pairsArrow = document.getElementById('togglePairsArrow');
-      const pairsLabel = document.getElementById('togglePairsLabel');
-
-      btnPairs.addEventListener('click', () => {
-        const willOpen = pairsPanel.classList.contains('hidden');
-        pairsPanel.classList.toggle('hidden');
-        btnPairs.setAttribute('aria-expanded', String(willOpen));
-        pairsArrow.textContent = willOpen ? '▲' : '▼';
-        pairsLabel.textContent = willOpen
-          ? 'Hide full list of 15 pairs for this rotation'
-          : 'Show full list of 15 pairs for this rotation';
-      });
-
-      const btnGuide = document.getElementById('btnToggleGuide');
-      const btnCloseGuide = document.getElementById('btnCloseGuide');
-      const guidePanel = document.getElementById('guidePanel');
-
-      function toggleGuide(forceState = null) {
-        const shouldOpen = forceState !== null ? forceState : guidePanel.classList.contains('hidden');
-        guidePanel.classList.toggle('hidden', !shouldOpen);
-        btnGuide.setAttribute('aria-expanded', String(shouldOpen));
-      }
-
-      btnGuide.addEventListener('click', () => toggleGuide());
-      btnCloseGuide.addEventListener('click', () => toggleGuide(false));
-
-      document.getElementById('btnPresetSearch').addEventListener('click', () => selectPreset('search'));
-      document.getElementById('btnPresetTalk').addEventListener('click', () => selectPreset('talk'));
-      document.getElementById('btnTimerStart').addEventListener('click', startTimer);
-      document.getElementById('btnTimerPause').addEventListener('click', pauseTimer);
-      document.getElementById('btnTimerReset').addEventListener('click', resetTimer);
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      try {
-        initControls();
-        bindEvents();
-        renderAll();
-        updateTimerUI('Ready to start');
-      } catch (error) {
-        console.error('Error starting Bridges:', error);
+    document.getElementById("prevRotBtn").addEventListener("click", () => {
+      if (currentRotation > 0) {
+        currentRotation -= 1;
+        saveState();
+        render();
       }
     });
+
+    document.getElementById("nextRotBtn").addEventListener("click", () => {
+      if (currentRotation < ROTATIONS.length - 1) {
+        currentRotation += 1;
+        saveState();
+        render();
+      }
+    });
+
+    document.getElementById("presetFindBtn").addEventListener("click", () => {
+      stopTimer();
+      remainingSeconds = 45;
+      updateTimerDisplay();
+    });
+
+    document.getElementById("presetTalkBtn").addEventListener("click", () => {
+      stopTimer();
+      remainingSeconds = 180;
+      updateTimerDisplay();
+    });
+
+    startPauseBtn.addEventListener("click", () => {
+      if (timerInterval) {
+        stopTimer();
+      } else {
+        startTimer();
+      }
+    });
+
+    document.getElementById("resetTimerBtn").addEventListener("click", () => {
+      stopTimer();
+      remainingSeconds = 180;
+      updateTimerDisplay();
+    });
+
+    document.getElementById("togglePairsBtn").addEventListener("click", () => {
+      pairsCard.classList.toggle("hidden");
+    });
+
+    document.getElementById("toggleGuideBtn").addEventListener("click", () => {
+      guideCard.classList.toggle("hidden");
+    });
+
+    initPlayerSelect();
+    initRotationsBar();
+    updateTimerDisplay();
+    render();
   </script>
 </body>
 </html>
